@@ -1,0 +1,31 @@
+﻿services:
+  dockerApp:
+    container_name: DockerAppDev
+    build:
+      context: .
+      dockerfile: DockerApp/Dockerfile
+    image: dockerapp:dev
+    ports:
+      - "4000:8080"
+    volumes:
+      - ./DockerApp/src:/app/DockerApp/src:ro 
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=DockerAppDb;User Id=sa;Password=Strong@12345;TrustServerCertificate=True;
+  
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql2022
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Strong@12345"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqldatabase:/var/opt/mssql
+
+volumes:
+  sqldatabase:
+    driver: local
+
+  
